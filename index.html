@@ -455,7 +455,7 @@ function drawTradeShops(){
    <div class="trade-heading"><h2>${esc(shop.name)}</h2><span class="pill">${id==='ml'?'M&L':'Shop '+id.slice(-1)}</span></div>
    <label>Shop name</label><div class="trade-inline"><input id="trade-name-${id}" value="${esc(shop.name)}" maxlength="60"><button class="secondary" onclick="renameTradeShop('${id}')">Rename</button></div>
    <div class="trade-inline"><button class="action" onclick="copyTradeShopLink('${id}')">🔗 Copy link</button><span class="hint">Shop-specific private link</span></div>
-   <label>${shop.passwordSet?'Change shop password':'Set shop password'}</label><div class="trade-inline"><input id="trade-password-${id}" type="password" autocomplete="new-password" maxlength="128" placeholder="6-digit code or 10+ characters"><button class="secondary" onclick="changeTradeShopPassword('${id}')">Save password</button></div>
+   <label>${shop.passwordSet?'Change shop password':'Set shop password'}</label><div class="trade-inline"><input id="trade-password-${id}" type="password" autocomplete="new-password" maxlength="128" placeholder="6-digit code or 10+ characters"><button class="secondary" id="trade-password-save-${id}" onclick="changeTradeShopPassword('${id}')">Save access code</button></div>
    <p class="hint">${shop.passwordSet?'Password is configured':'No password set — configure before sharing'}</p>
    <h3>Fish, quantities and trade prices</h3>
    <div class="trade-row trade-header"><span>Ready / Fish</span><span>Qty</span><span>£ each</span></div>${rows}
@@ -480,11 +480,23 @@ async function renameTradeShop(id){
  catch(e){tradeMessage(id,e.message)}
 }
 async function changeTradeShopPassword(id){
- const input=document.getElementById('trade-password-'+id),password=input?.value||'';
+ const input=document.getElementById('trade-password-'+id),password=(input?.value||'').trim();
+ const button=document.getElementById('trade-password-save-'+id);
  if((!/^\d{6}$/.test(password)&&password.length<10)||password.length>128){tradeMessage(id,'Enter a six-digit code or a password of at least 10 characters');return}
- if(!confirm('Change password for this shop? Their old password will stop working.'))return;
- try{await tradeShopCall('admin-password',{shop:id,password});input.value='';await loadTradeShops();toast('Shop access code saved')}
- catch(e){tradeMessage(id,e.message)}
+ if(button?.disabled)return;
+ if(!confirm('Save access code for this shop? Any previous code will stop working.'))return;
+ if(button){button.disabled=true;button.textContent='Saving…'}
+ tradeMessage(id,'Saving access code securely…');
+ try{
+  const result=await tradeShopCall('admin-password',{shop:id,password});
+  if(result.ok!==true)throw Error('Server did not confirm saving the code.');
+  const check=await tradeShopCall('admin-list');
+  if(!check.shops?.find(s=>s.id===id)?.passwordSet)throw Error('Cloud verification failed. Code not confirmed saved.');
+  const response=await fetch(cloudConfig.url.replace(/\/$/,'')+'/functions/v1/trade-stock',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'view',shop:id,password})});
+  if(!response.ok){let error={};try{error=await response.json()}catch{}throw Error('Code saved but customer login test failed: '+(error.error||response.status))}
+  input.value='';tradeShopCache=check.shops;drawTradeShops();tradeMessage(id,'✓ Access code saved and customer login verified.');toast('Shop access code saved and tested');
+ }catch(e){tradeMessage(id,e.message||'Unable to save code');}
+ finally{if(button){button.disabled=false;button.textContent='Save access code'}}
 }
 async function publishForTradeShop(id){
  const section=document.querySelector('.trade-shop[data-shop="'+id+'"]');if(!section)return;
