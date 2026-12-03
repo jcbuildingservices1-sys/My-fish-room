@@ -782,7 +782,19 @@ function addBreeder(tankId){
 function saveBreeder(id){ensureBreedingStock();const b=db.breedingStock.find(x=>x.id===id);if(!b)return;const el=x=>document.getElementById('bs-'+x+'-'+id);const species=el('species')?.value.trim(),tank=Number(el('tank')?.value),males=Number(el('male')?.value),females=Number(el('female')?.value);if(!species||!db.tanks.some(t=>t.id===tank)||!Number.isInteger(males)||males<0||!Number.isInteger(females)||females<0){toast('Choose a species, valid tank and whole-number fish counts');return}b.species=species;b.tank=tank;b.males=males;b.females=females;b.status=el('status').value;b.notes=el('notes').value;save();render();toast('Breeding stock saved');}
 function deleteBreeder(id){ensureBreedingStock();const b=db.breedingStock.find(x=>x.id===id);if(!b||!confirm('Delete this breeding-stock entry? Existing breeding-history records will not be deleted.'))return;db.breedingStock=db.breedingStock.filter(x=>x.id!==id);save();render();}
 
-function renderBreeding(){return `<div class="panel"><div class="row"><h2>Breeding history</h2>${btn('+ Record','addForm(\'breeding\')','action')}</div><p class="hint">Dates left blank when uncertain. Link parents and offspring in notes.</p>${recordList(db.breeding,'Breeding')}</div>`}
+function renderBreeding(){return `<div class="panel"><div class="row"><h2>Breeding history</h2>${btn('+ Record','addForm(\'breeding\')','action')}</div><p class="hint">Dates left blank when uncertain. Link parents and offspring in notes.</p><details style="margin:12px 0 16px">
+<summary style="cursor:pointer">Egg reference photos</summary>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:10px">
+<figure style="margin:0">
+<a href="https://media.invisioncic.com/b300999/monthly_2025_03/20250324_145754.jpg.9d86a95a5b5acac829163296a1428581.jpg" target="_blank" rel="noopener noreferrer"><img src="https://media.invisioncic.com/b300999/monthly_2025_03/20250324_145754.jpg.9d86a95a5b5acac829163296a1428581.jpg" alt="Small pale angelfish eggs attached in rows to a terracotta breeding cone" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:240px;object-fit:contain;background:#071a2a;border-radius:10px"></a>
+<figcaption>Angelfish eggs on a breeding cone · <a href="https://forum.aquariumcoop.com/topic/45714-help-with-angelfish-eggs-questions-from-a-newbie/" target="_blank" rel="noopener noreferrer">Aquarium Co-Op Forum</a></figcaption>
+</figure>
+<figure style="margin:0">
+<a href="https://blog.tetra.net/ru/ru/wp-content/uploads/2020/09/uhod-za-ikroj-polnostyu-lezhit-na-samce.jpg" target="_blank" rel="noopener noreferrer"><img src="https://blog.tetra.net/ru/ru/wp-content/uploads/2020/09/uhod-za-ikroj-polnostyu-lezhit-na-samce.jpg" alt="A male bristlenose pleco beside a tight cluster of orange eggs" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:240px;object-fit:contain;background:#071a2a;border-radius:10px"></a>
+<figcaption>Bristlenose pleco eggs · <a href="https://blog.tetra.net/ru/ru/ancistrusy-razmnozhenie-v-domashnih-usloviyah" target="_blank" rel="noopener noreferrer">Tetra</a></figcaption>
+</figure>
+</div>
+</details>${recordList(db.breeding,'Breeding')}</div>`}
 function renderTests(){return `<div class="panel"><div class="row"><h2>Water tests</h2>${btn('+ Add test','addForm(\'tests\')','action')}</div><p class="hint">API Freshwater Master Test Kit readings in ppm, except pH. For ammonia and nitrite, aim for 0 ppm; regularly monitor nitrate.</p>${recordList(db.tests,'Test')}</div>`}
 
 function wcDays(id){const n=Number(db.settings?.waterChangeDays?.[id]);return Number.isInteger(n)&&n>=1&&n<=365?n:7}
