@@ -401,7 +401,7 @@ display:grid!important;place-items:center!important;background:#063348!important
 <label for="quick-water-type" style="color:inherit">Water type</label>
 <select id="quick-water-type" name="waterType" required>
 <option value="">Choose water type</option>
-<option>Normal water</option>
+<option>Tap water</option>
 <option>RO water</option>
 </select>
 <div class="actions">
@@ -450,7 +450,7 @@ function saveQuickWaterChange(event){
  const tank=Number(form.dataset.tank);
  const percentage=form.elements.percentage.valueAsNumber;
  const waterType=form.elements.waterType.value;
- if(!db.tanks.some(x=>x.id===tank)||!(percentage>0&&percentage<=100)||!['Normal water','RO water'].includes(waterType))return;
+ if(!db.tanks.some(x=>x.id===tank)||!(percentage>0&&percentage<=100)||!['Tap water','RO water'].includes(waterType))return;
  db.maintenance.push({
   tank,date:today(),action:'Water change',percentage,waterType,
   notes:percentage+'% · '+waterType
