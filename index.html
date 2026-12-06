@@ -169,15 +169,17 @@ body.ios-dashboard .nav{display:none!important}
 </style><style id="fish-room-dashboard-redesign-2026">
 /* Clear distinction: dashboard launcher vs compact tabs on internal pages. */
 body:not(.ios-dashboard) .nav{
-display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
-grid-template-columns:none!important;gap:7px!important;scrollbar-width:thin;
-margin:10px 0 19px!important;padding:6px 2px 11px!important;
-position:sticky;top:0;z-index:30;background:#081e31f2!important;
--webkit-overflow-scrolling:touch;
+display:grid!important;grid-template-columns:repeat(auto-fit,minmax(112px,1fr))!important;
+gap:6px!important;overflow:visible!important;
+margin:10px 0 19px!important;padding:6px 0!important;
+position:static;background:#081e31f2!important;
+}
+@media(max-width:480px){
+ body:not(.ios-dashboard) .nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 body:not(.ios-dashboard) .nav button{
-flex:0 0 auto!important;min-height:0!important;white-space:nowrap!important;
-width:auto!important;font-size:12px!important;padding:10px 13px!important;
+min-width:0;min-height:44px!important;white-space:normal!important;overflow-wrap:anywhere;
+width:100%!important;font-size:12px!important;padding:5px 4px!important;
 border-radius:999px!important;background:#142f46!important;color:#c5e8f5!important;
 border:1px solid #32617e!important;box-shadow:none!important;
 }
