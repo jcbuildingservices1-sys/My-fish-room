@@ -393,7 +393,23 @@ display:grid!important;place-items:center!important;background:#063348!important
  .layout-side-panel .actions button{width:auto}
 }
 </style>
-</head><body><div id="fish-lock"><form class="lock-card" id="fish-lock-form"><div class="fish-lock-photo" aria-hidden="true"></div><div class="fish-lock-emblem">🐠</div><h1>My Fish Room</h1><p class="lock-subtitle">Your aquarium management hub</p><p class="lock-features">Tank care · Breeding · Water tests</p><label class="lock-input-label" id="fish-lock-label" for="fish-lock-password">Password</label><input id="fish-lock-password" type="password" placeholder="Enter your password" autocomplete="off" required aria-label="Fish Room access code"><button id="fish-lock-submit" type="submit">🔓 &nbsp;Unlock Fish Room →</button><button id="fish-lock-option" type="button" style="background:transparent;border:0;color:#b9eff4;text-decoration:underline;font-size:14px;box-shadow:none;margin-top:7px;padding:7px">Set up a PIN</button><p class="lock-error" id="fish-lock-error" role="alert"></p><p class="lock-private">🔒 Your private fish room</p></form></div><main class="shell"><header><div><h1>🐠 My Fish Room</h1><div class="sub">Tank care • Breeding • Water tests</div></div><span class="pill" id="tank-total">18 tanks</span></header><div class="nav" id="nav"></div><div id="view"></div><details class="fish-photo-credits"><summary>Photo credits and licences</summary><p>Photographs sourced from Wikimedia Commons. See individual photographers and licence terms: <a href="https://commons.wikimedia.org/wiki/File:Ancistrus_sp._in_aquarium.jpg" target="_blank" rel="noopener noreferrer">Bristlenose photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_1.jpg" target="_blank" rel="noopener noreferrer">Angelfish photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue_Shrimp.jpg" target="_blank" rel="noopener noreferrer">Blue shrimp photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue.jpg" target="_blank" rel="noopener noreferrer">Blue acara photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Poecilia_sphenops.jpg" target="_blank" rel="noopener noreferrer">Molly photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue_%26_offspring_2.jpg" target="_blank" rel="noopener noreferrer">Blue acara pair photo / licence</a></p></details></main><button class="floatmic" id="mic" title="Speak an instruction" aria-label="Speak an instruction">🎙️</button><div id="toast" class="toast hidden"></div><script>
+</head><body><div id="fish-lock"><form class="lock-card" id="fish-lock-form"><div class="fish-lock-photo" aria-hidden="true"></div><div class="fish-lock-emblem">🐠</div><h1>My Fish Room</h1><p class="lock-subtitle">Your aquarium management hub</p><p class="lock-features">Tank care · Breeding · Water tests</p><label class="lock-input-label" id="fish-lock-label" for="fish-lock-password">Password</label><input id="fish-lock-password" type="password" placeholder="Enter your password" autocomplete="off" required aria-label="Fish Room access code"><button id="fish-lock-submit" type="submit">🔓 &nbsp;Unlock Fish Room →</button><button id="fish-lock-option" type="button" style="background:transparent;border:0;color:#b9eff4;text-decoration:underline;font-size:14px;box-shadow:none;margin-top:7px;padding:7px">Set up a PIN</button><p class="lock-error" id="fish-lock-error" role="alert"></p><p class="lock-private">🔒 Your private fish room</p></form></div><main class="shell"><header><div><h1>🐠 My Fish Room</h1><div class="sub">Tank care • Breeding • Water tests</div></div><span class="pill" id="tank-total">18 tanks</span></header><div class="nav" id="nav"></div><div id="view"></div><details class="fish-photo-credits"><summary>Photo credits and licences</summary><p>Photographs sourced from Wikimedia Commons. See individual photographers and licence terms: <a href="https://commons.wikimedia.org/wiki/File:Ancistrus_sp._in_aquarium.jpg" target="_blank" rel="noopener noreferrer">Bristlenose photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_1.jpg" target="_blank" rel="noopener noreferrer">Angelfish photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue_Shrimp.jpg" target="_blank" rel="noopener noreferrer">Blue shrimp photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue.jpg" target="_blank" rel="noopener noreferrer">Blue acara photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Poecilia_sphenops.jpg" target="_blank" rel="noopener noreferrer">Molly photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue_%26_offspring_2.jpg" target="_blank" rel="noopener noreferrer">Blue acara pair photo / licence</a></p></details></main><button class="floatmic" id="mic" title="Speak an instruction" aria-label="Speak an instruction">🎙️</button><dialog id="quick-water-change" class="panel" aria-labelledby="quick-water-title" style="width:min(360px,calc(100% - 32px));color:#eef8ff;background:#102d40">
+<form onsubmit="saveQuickWaterChange(event)">
+<h2 id="quick-water-title">Water change</h2>
+<label for="quick-water-percentage" style="color:inherit">Percentage changed (%)</label>
+<input id="quick-water-percentage" name="percentage" type="number" inputmode="decimal" min="0.1" max="100" step="0.1" placeholder="e.g. 25" required>
+<label for="quick-water-type" style="color:inherit">Water type</label>
+<select id="quick-water-type" name="waterType" required>
+<option value="">Choose water type</option>
+<option>Normal water</option>
+<option>RO water</option>
+</select>
+<div class="actions">
+<button type="submit" class="action">Save water change</button>
+<button type="button" class="secondary" onclick="this.closest('dialog').close()">Cancel</button>
+</div>
+</form>
+</dialog><div id="toast" class="toast hidden"></div><script>
 const KEY='myfishroom_v1';const today=()=>new Date().toISOString().slice(0,10);
 const seedTanks=[
 [1,'Grow-out','600 × 600 × 600',216,'active','~170 juvenile common and albino bristlenose plecos (20–70 mm); ~13 baby mollies'],
@@ -418,7 +434,30 @@ if(!Array.isArray(db.stockItems))db.stockItems=stockDefaults.map(([name,price])=
 // Structured saleable livestock is recorded against each tank; old descriptions are retained internally for backup compatibility.
 db.tanks.forEach(t=>{if(!t.saleCounts||typeof t.saleCounts!=='object')t.saleCounts={};});
 let tab='dashboard',selected=null;
-function oneTapWaterChange(id){const t=db.tanks.find(x=>x.id===id);if(!t)return;if(!confirm('Record a water change for Tank '+id+' today?'))return;db.maintenance.push({tank:id,date:today(),action:'Water change',notes:'One-tap water change'});save();render();toast('Water change saved for Tank '+id)}
+function oneTapWaterChange(id){
+ const tank=db.tanks.find(x=>x.id===id);
+ if(!tank)return;
+ const dialog=document.getElementById('quick-water-change');
+ const form=dialog.querySelector('form');
+ form.reset();
+ form.dataset.tank=id;
+ document.getElementById('quick-water-title').textContent='Water change · Tank '+id;
+ if(!dialog.open)dialog.showModal();
+}
+function saveQuickWaterChange(event){
+ event.preventDefault();
+ const form=event.currentTarget;
+ const tank=Number(form.dataset.tank);
+ const percentage=form.elements.percentage.valueAsNumber;
+ const waterType=form.elements.waterType.value;
+ if(!db.tanks.some(x=>x.id===tank)||!(percentage>0&&percentage<=100)||!['Normal water','RO water'].includes(waterType))return;
+ db.maintenance.push({
+  tank,date:today(),action:'Water change',percentage,waterType,
+  notes:percentage+'% · '+waterType
+ });
+ form.closest('dialog').close();
+ save();render();toast('Water change saved for Tank '+tank);
+}
 
 const fishRealPhotoUrls={"angeleggs":"https://media.invisioncic.com/b300999/monthly_2025_03/20250324_145754.jpg.9d86a95a5b5acac829163296a1428581.jpg","plecoeggs":"https://blog.tetra.net/ru/ru/wp-content/uploads/2020/09/uhod-za-ikroj-polnostyu-lezhit-na-samce.jpg","honeycomb":"https://aquahuna.com/cdn/shop/files/l519-honeycomb-bristlenose-pleco-size-small-790054.jpg?v=1752276002&width=1509","yellowshrimp":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Neocaridina-heteropoda-var-yellow.jpg/960px-Neocaridina-heteropoda-var-yellow.jpg","albino":"https://commons.wikimedia.org/wiki/Special:FilePath/Albino%20Bristlenose%20Pleco.JPG?width=960","pleco":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Ancistrus_sp._in_aquarium.jpg/960px-Ancistrus_sp._in_aquarium.jpg","angel":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Pterophyllum_scalare_1.jpg/960px-Pterophyllum_scalare_1.jpg","shrimp":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Blue_Shrimp.jpg/960px-Blue_Shrimp.jpg","acara":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Andinoacara_pulcher_spec._neonblue.jpg/960px-Andinoacara_pulcher_spec._neonblue.jpg","molly":"https://upload.wikimedia.org/wikipedia/commons/9/9b/Poecilia_sphenops.jpg","parrot":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Andinoacara_pulcher_spec._neonblue_%26_offspring_2.jpg/960px-Andinoacara_pulcher_spec._neonblue_%26_offspring_2.jpg"};
 function fishPhotographForTank(t){
