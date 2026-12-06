@@ -301,16 +301,78 @@ display:grid!important;place-items:center!important;background:#063348!important
 .layout-room .layout-canvas::after{content:"";position:absolute;inset:auto 0 0;height:7px;background:linear-gradient(#82725e,#332e29);box-shadow:0 -2px 6px #0006;pointer-events:none}
 .layout-room [data-wall="left"]{--wall-photo:url('layout-left-wall.webp')}
 .layout-room [data-wall="back"],.layout-room [data-wall="right"]{--wall-photo:url('layout-right-wall.webp')}
-.layout-room .whole-tank{border:3px solid #253e49;border-top-color:#9be4fc;box-shadow:0 -2px 6px #2d9efd,2px 4px 7px #000b}
-.layout-room .whole-tank .whole-section{background:linear-gradient(180deg,#0b1a24 0%,transparent 42%,#07161baa 100%),var(--section-color)!important;border-right:2px solid #72939d!important;box-shadow:inset 0 2px 3px #c9f2ff9c!important}
+.layout-room .whole-tank{
+ border:3px solid #112228; border-top:4px solid #102333; border-radius:2px;
+ box-shadow:0 -3px 0 -1px #b6efff,0 -5px 7px #1d90ffb8,2px 4px 6px #000c;
+}
+.layout-room .whole-tank .whole-section{
+ isolation:isolate;
+ background:linear-gradient(164deg,#c8fbff47 0%,transparent 22%,transparent 73%,#101f11c9 100%),linear-gradient(180deg,#071c1e,var(--section-color) 60%,#122219)!important;
+ border-right:2px solid #37525b!important;
+ box-shadow:inset 0 2px 4px #dbffff80,inset 0 -3px 0 #161d18!important;
+}
 .layout-room .whole-tank .whole-section:last-of-type{border-right:0!important}
-.layout-room .whole-tank .whole-section b,.layout-room .whole-tank .whole-section small{color:white!important;text-shadow:0 1px 3px #000,0 0 3px #000!important}
+.layout-room .whole-tank .whole-section::before{
+ inset:6% 0 auto; border:0!important; height:2px;
+ background:linear-gradient(90deg,transparent,#a9faffb8 25%,#f2ffff78 78%,transparent);
+ z-index:2;
+}
+.layout-room .whole-tank .whole-section[data-empty="true"]{
+ background:linear-gradient(141deg,#b0d6e94f,transparent 45%),linear-gradient(180deg,#242f36,#4c626c 75%,#829d9f)!important;
+ box-shadow:inset 0 0 0 1px #9aafb9,inset 0 -4px 0 #95adb7!important;
+}
+.layout-room .whole-section .layout-fish-icons.real-layout-fish{
+ position:absolute; inset:0; width:100%!important; height:100%!important;
+ max-height:none!important; min-height:0; border:0; border-radius:0; box-shadow:none; z-index:0;
+}
+.layout-room .whole-section .real-layout-fish .fish-real-photo{
+ border-radius:0; opacity:.8; filter:contrast(1.12) saturate(1.25);
+}
+.layout-room .whole-section .real-layout-fish::after{
+ content:""; position:absolute; inset:0;
+ background:linear-gradient(180deg,#05243345,transparent 25%,transparent 64%,#071c13d4),var(--section-color);
+ mix-blend-mode:multiply; opacity:.8;
+}
+.layout-room .whole-tank .whole-section b,.layout-room .whole-tank .whole-section small{
+ color:#fff!important; text-shadow:0 2px 2px #000,1px 0 #000,-1px 0 #000,0 -1px #000!important;
+}
 .layout-room .whole-tank .whole-section b{font-size:clamp(14px,2.5vw,27px)!important}
 .layout-room .whole-tank .tank-tag{display:none}
 .layout-room .whole-tank.editing .tank-tag{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.layout-room .layout-beam{background:linear-gradient(0deg,#5c361b,#bd8047 35%,#dfad72 75%,#936033)!important;box-shadow:1px 3px 5px #000a}
-.layout-room .layout-beam.vertical{background:linear-gradient(90deg,#62401f,#d6a56d 70%,#996536)!important}
-.layout-room .layout-butt{background:repeating-linear-gradient(0deg,transparent 0 19%,#66808b55 20%,#08182099 22%,transparent 24%),linear-gradient(90deg,#0a191e,#334c56 35%,#182c36 68%,#07171e);border:1px solid #345261;box-shadow:2px 4px 7px #000b}
+.layout-room .layout-beam{
+ border:1px solid #79512d;
+ background:repeating-linear-gradient(2deg,transparent 0 3px,#80421e59 4px,transparent 5px),linear-gradient(180deg,#ffcf89,#bd783c 34%,#9b5d30 82%,#58361f)!important;
+ box-shadow:1px 3px 4px #000b;
+}
+.layout-room .layout-beam.vertical{
+ background:repeating-linear-gradient(86deg,transparent 0 2px,#77452255 3px,transparent 5px),linear-gradient(90deg,#ad713b,#f5bd77 45%,#86552e)!important;
+}
+.layout-room [data-wall="right"] .layout-beam{
+ border-color:#272622;
+ background:linear-gradient(180deg,#9f7049 0 25%,#22211f 26% 64%,#0c1011 100%)!important;
+}
+.layout-room [data-wall="right"] .layout-beam.vertical{
+ background:linear-gradient(90deg,#080c0d,#414646 35%,#111516 72%)!important;
+}
+.layout-room .layout-butt{
+ display:block; right:12%; bottom:7%; width:14%; height:75%; max-width:116px;
+ background:repeating-linear-gradient(0deg,transparent 0 17%,#70a5ab48 18%,#081517df 20%,transparent 22%),radial-gradient(ellipse at 34% 2%,#a1c3c4a8,transparent 21%),linear-gradient(90deg,#081515,#243f44 29%,#1b3236 52%,#071414)!important;
+ border:1px solid #0c1d20; border-radius:27% 27% 15% 15% / 13% 13% 11% 11%;
+ box-shadow:4px 5px 8px #000b; pointer-events:none;
+}
+.layout-room .layout-butt::before{
+ content:""; position:absolute; width:53%; height:8%; top:-3%; left:23%;
+ border-radius:50%; background:linear-gradient(180deg,#405151,#101b1c 70%); box-shadow:0 1px 2px #000b;
+}
+.layout-room .layout-butt::after{
+ content:""; position:absolute; left:56%; bottom:9%; width:8%; height:11%;
+ border-radius:3px; background:linear-gradient(90deg,#233032,#d5d8cf 53%,#404c4b); box-shadow:2px 1px 2px #000a;
+}
+.layout-room .layout-butt span{
+ position:absolute; bottom:-6%; left:10%; width:24%; height:9%; border-radius:1px;
+ background:linear-gradient(180deg,#e8aa65,#9e5e2c); box-shadow:1px 2px 3px #0008;
+}
+.layout-room .layout-butt span+span{left:auto;right:10%}
 .layout-sidebar{display:grid;gap:6px;position:sticky;top:12px}
 .layout-side-panel{padding:8px;border:1px solid #38576e;border-radius:8px;background:#101f2e}
 .layout-side-panel h3{font-size:.88rem;color:#80d7ff}
@@ -989,7 +1051,7 @@ layoutWallHTML=function(w){let groups=wholeGroups();let racks=db.layout.racks.fi
  return photo?'<span class="layout-fish-icons real-layout-fish" aria-hidden="true">'+photo+'</span>':'';
 }
 
-let tanks=candidates.map(g=>{let sum=Math.max(1,g.ids.reduce((a,id)=>a+layoutSectionSize(g,id),0));let sections=g.ids.map((id,i)=>{let t=db.tanks.find(t=>t.id===id);let pct=layoutSectionSize(g,id)/sum*100;return `<div class="whole-section" style="flex:0 0 ${pct}%;--section-color:${layoutColor(t)}" onclick="if(!layoutEditing&&!layoutSuppressClick){go('tanks');openTank(${id})}" title="Tank ${id}: ${esc(t.name)}"><b>${id}</b>${layoutFishIllustration(t)}<small>${t.litres??'?'} L</small>${layoutEditing&&i<g.ids.length-1?`<span class="divider-grip" data-divider="${i}" title="Drag divider to resize sections">⋮</span>`:''}</div>`}).join('');return `<div class="whole-tank ${layoutEditing?'editing':''}" data-whole="${g.id}" style="left:${g.x}%;top:${g.y}%;width:${g.w}%;height:${g.h}%"><span class="tank-tag">${g.ids.length>1?'Aquarium · '+g.ids.length+' sections':'Tank '+g.ids[0]}</span>${sections}${layoutEditing?`<span class="corner-grip" title="Drag to resize tank">↘</span><div class="tank-tools"><button type="button" onclick="event.stopPropagation();duplicateWholeV4('${g.id}')">Duplicate</button><button type="button" onclick="event.stopPropagation();moveWholeWallV4('${g.id}')">Wall</button><button type="button" onclick="event.stopPropagation();addDividerV4('${g.id}')">+ Divider</button></div>`:''}</div>`}).join('');return `<div class="panel layout-panel"><h3>${w[0].toUpperCase()+w.slice(1)} wall</h3><div class="layout-canvas ${layoutEditing?'editing':''}" data-wall="${w}" onpointerdown="wholePointerDown(event)">${racks}${tanks}${w==='right'&&db.layout.rightWaterButt?'<div class="layout-butt">💧<small>Water butt</small></div>':''}</div></div>`};
+let tanks=candidates.map(g=>{let sum=Math.max(1,g.ids.reduce((a,id)=>a+layoutSectionSize(g,id),0));let sections=g.ids.map((id,i)=>{let t=db.tanks.find(t=>t.id===id);let pct=layoutSectionSize(g,id)/sum*100;return `<div class="whole-section" data-empty="${t.status!=='active'}" style="flex:0 0 ${pct}%;--section-color:${layoutColor(t)}" onclick="if(!layoutEditing&&!layoutSuppressClick){go('tanks');openTank(${id})}" title="Tank ${id}: ${esc(t.name)}"><b>${id}</b>${layoutFishIllustration(t)}<small>${t.litres??'?'} L</small>${layoutEditing&&i<g.ids.length-1?`<span class="divider-grip" data-divider="${i}" title="Drag divider to resize sections">⋮</span>`:''}</div>`}).join('');return `<div class="whole-tank ${layoutEditing?'editing':''}" data-whole="${g.id}" style="left:${g.x}%;top:${g.y}%;width:${g.w}%;height:${g.h}%"><span class="tank-tag">${g.ids.length>1?'Aquarium · '+g.ids.length+' sections':'Tank '+g.ids[0]}</span>${sections}${layoutEditing?`<span class="corner-grip" title="Drag to resize tank">↘</span><div class="tank-tools"><button type="button" onclick="event.stopPropagation();duplicateWholeV4('${g.id}')">Duplicate</button><button type="button" onclick="event.stopPropagation();moveWholeWallV4('${g.id}')">Wall</button><button type="button" onclick="event.stopPropagation();addDividerV4('${g.id}')">+ Divider</button></div>`:''}</div>`}).join('');return `<div class="panel layout-panel"><h3>${w[0].toUpperCase()+w.slice(1)} wall</h3><div class="layout-canvas ${layoutEditing?'editing':''}" data-wall="${w}" onpointerdown="wholePointerDown(event)">${racks}${tanks}${w==='right'&&db.layout.rightWaterButt?'<div class="layout-butt" role="img" aria-label="Water butt"><span aria-hidden="true"></span><span aria-hidden="true"></span></div>':''}</div></div>`};
 renderLayout=function(){
  ensureLayout();
  wholeGroups();
