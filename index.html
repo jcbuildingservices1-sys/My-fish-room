@@ -407,6 +407,10 @@ display:grid!important;place-items:center!important;background:#063348!important
  .layout-side-panel .actions{display:flex;flex-wrap:wrap}
  .layout-side-panel .actions button{width:auto}
 }
+
+.breeding-stock-card label,
+.breeding-stock-card h3,
+.breeding-stock-card h4{color:#183a4b!important}
 </style>
 </head><body><div id="fish-lock"><form class="lock-card" id="fish-lock-form"><div class="fish-lock-photo" aria-hidden="true"></div><div class="fish-lock-emblem">🐠</div><h1>My Fish Room</h1><p class="lock-subtitle">Your aquarium management hub</p><p class="lock-features">Tank care · Breeding · Water tests</p><label class="lock-input-label" id="fish-lock-label" for="fish-lock-password">Password</label><input id="fish-lock-password" type="password" placeholder="Enter your password" autocomplete="off" required aria-label="Fish Room access code"><button id="fish-lock-submit" type="submit">🔓 &nbsp;Unlock Fish Room →</button><button id="fish-lock-option" type="button" style="background:transparent;border:0;color:#b9eff4;text-decoration:underline;font-size:14px;box-shadow:none;margin-top:7px;padding:7px">Set up a PIN</button><p class="lock-error" id="fish-lock-error" role="alert"></p><p class="lock-private">🔒 Your private fish room</p></form></div><main class="shell"><header><div><h1>🐠 My Fish Room</h1><div class="sub">Tank care • Breeding • Water tests</div></div><span class="pill" id="tank-total">18 tanks</span></header><div class="nav" id="nav"></div><div id="view"></div><details class="fish-photo-credits"><summary>Photo credits and licences</summary><p>Photographs sourced from Wikimedia Commons. See individual photographers and licence terms: <a href="https://commons.wikimedia.org/wiki/File:Ancistrus_sp._in_aquarium.jpg" target="_blank" rel="noopener noreferrer">Bristlenose photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_1.jpg" target="_blank" rel="noopener noreferrer">Angelfish photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue_Shrimp.jpg" target="_blank" rel="noopener noreferrer">Blue shrimp photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue.jpg" target="_blank" rel="noopener noreferrer">Blue acara photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Poecilia_sphenops.jpg" target="_blank" rel="noopener noreferrer">Molly photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue_%26_offspring_2.jpg" target="_blank" rel="noopener noreferrer">Blue acara pair photo / licence</a></p></details></main><button class="floatmic" id="mic" title="Speak an instruction" aria-label="Speak an instruction">🎙️</button><dialog id="quick-water-change" class="panel" aria-labelledby="quick-water-title" style="width:min(360px,calc(100% - 32px));color:#eef8ff;background:#102d40">
 <form onsubmit="saveQuickWaterChange(event)">
@@ -982,7 +986,7 @@ function breederSpeciesOptions(current){
 }
 function renderBreederCard(b){
  const tanks=db.tanks.filter(t=>t.status!=='planned').map(t=>'<option value="'+t.id+'" '+(Number(b.tank)===Number(t.id)?'selected':'')+'>Tank '+t.id+' — '+esc(t.name)+'</option>').join('');
- return '<div style="margin-top:12px;padding:14px;border:1px solid #b5dde4;border-radius:12px;background:#f2f9fb"><h3>Pair / group: '+esc(b.species||'New breeding stock')+'</h3>'+
+ return '<div class="breeding-stock-card" style="margin-top:12px;padding:14px;border:1px solid #b5dde4;border-radius:12px;background:#f2f9fb"><h3>Pair / group: '+esc(b.species||'New breeding stock')+'</h3>'+
  '<label>Species</label><select id="bs-species-'+b.id+'">'+breederSpeciesOptions(b.species)+'</select>'+
  '<label>Tank</label><select id="bs-tank-'+b.id+'">'+tanks+'</select>'+
  '<div class="two"><div><label>Males</label><input type="number" min="0" step="1" id="bs-male-'+b.id+'" value="'+(Number(b.males)||0)+'"></div><div><label>Females</label><input type="number" min="0" step="1" id="bs-female-'+b.id+'" value="'+(Number(b.females)||0)+'"></div></div>'+
@@ -995,7 +999,7 @@ function renderTankBreeders(tankId){ensureBreedingStock();const groups=db.breedi
 function breederAddControls(tankId){
  const suffix=Number(tankId)||'all';
  const tankChoices=db.tanks.filter(t=>t.status!=='planned').map(t=>'<option value="'+t.id+'" '+(Number(tankId)===t.id?'selected':'')+'>Tank '+t.id+' — '+esc(t.name)+'</option>').join('');
- return '<div style="width:100%;padding:12px;border:1px solid #b5dde4;border-radius:12px;background:#f5fafc"><h4 style="margin:0 0 9px">Add another species</h4><label>Species</label><select id="new-bs-species-'+suffix+'">'+breederSpeciesOptions('')+'<option value="__other__">+ Other species…</option></select>'+
+ return '<div class="breeding-stock-card" style="width:100%;padding:12px;border:1px solid #b5dde4;border-radius:12px;background:#f5fafc"><h4 style="margin:0 0 9px">Add another species</h4><label>Species</label><select id="new-bs-species-'+suffix+'">'+breederSpeciesOptions('')+'<option value="__other__">+ Other species…</option></select>'+
  (tankId?'':'<label>Tank</label><select id="new-bs-tank-'+suffix+'">'+tankChoices+'</select>')+
  '<div class="two"><div><label>Males</label><input type="number" min="0" step="1" inputmode="numeric" value="0" id="new-bs-males-'+suffix+'"></div><div><label>Females</label><input type="number" min="0" step="1" inputmode="numeric" value="1" id="new-bs-females-'+suffix+'"></div></div>'+
  '<div class="actions">'+btn('+ Add breeding species',`addBreeder(${Number(tankId)||0})`,'action')+'</div></div>';
