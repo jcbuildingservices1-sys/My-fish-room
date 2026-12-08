@@ -412,17 +412,28 @@ display:grid!important;place-items:center!important;background:#063348!important
 .breeding-stock-card h3,
 .breeding-stock-card h4{color:#183a4b!important}
 </style>
-</head><body><div id="fish-lock"><form class="lock-card" id="fish-lock-form"><div class="fish-lock-photo" aria-hidden="true"></div><div class="fish-lock-emblem">🐠</div><h1>My Fish Room</h1><p class="lock-subtitle">Your aquarium management hub</p><p class="lock-features">Tank care · Breeding · Water tests</p><label class="lock-input-label" id="fish-lock-label" for="fish-lock-password">Password</label><input id="fish-lock-password" type="password" placeholder="Enter your password" autocomplete="off" required aria-label="Fish Room access code"><button id="fish-lock-submit" type="submit">🔓 &nbsp;Unlock Fish Room →</button><button id="fish-lock-option" type="button" style="background:transparent;border:0;color:#b9eff4;text-decoration:underline;font-size:14px;box-shadow:none;margin-top:7px;padding:7px">Set up a PIN</button><p class="lock-error" id="fish-lock-error" role="alert"></p><p class="lock-private">🔒 Your private fish room</p></form></div><main class="shell"><header><div><h1>🐠 My Fish Room</h1><div class="sub">Tank care • Breeding • Water tests</div></div><span class="pill" id="tank-total">18 tanks</span></header><div class="nav" id="nav"></div><div id="view"></div><details class="fish-photo-credits"><summary>Photo credits and licences</summary><p>Photographs sourced from Wikimedia Commons. See individual photographers and licence terms: <a href="https://commons.wikimedia.org/wiki/File:Ancistrus_sp._in_aquarium.jpg" target="_blank" rel="noopener noreferrer">Bristlenose photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_1.jpg" target="_blank" rel="noopener noreferrer">Angelfish photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue_Shrimp.jpg" target="_blank" rel="noopener noreferrer">Blue shrimp photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue.jpg" target="_blank" rel="noopener noreferrer">Blue acara photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Poecilia_sphenops.jpg" target="_blank" rel="noopener noreferrer">Molly photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue_%26_offspring_2.jpg" target="_blank" rel="noopener noreferrer">Blue acara pair photo / licence</a></p></details></main><button class="floatmic" id="mic" title="Speak an instruction" aria-label="Speak an instruction">🎙️</button><dialog id="quick-water-change" class="panel" aria-labelledby="quick-water-title" style="width:min(360px,calc(100% - 32px));color:#eef8ff;background:#102d40">
+<style>
+.today-jobs{margin:14px 0}
+.today-jobs details{border-top:1px solid #4b778d;padding:11px 0}
+.today-jobs summary{cursor:pointer;font-weight:700}
+.today-jobs .row{flex-wrap:wrap}
+.today-jobs .listrow{padding:8px 0}
+</style></head><body><div id="fish-lock"><form class="lock-card" id="fish-lock-form"><div class="fish-lock-photo" aria-hidden="true"></div><div class="fish-lock-emblem">🐠</div><h1>My Fish Room</h1><p class="lock-subtitle">Your aquarium management hub</p><p class="lock-features">Tank care · Breeding · Water tests</p><label class="lock-input-label" id="fish-lock-label" for="fish-lock-password">Password</label><input id="fish-lock-password" type="password" placeholder="Enter your password" autocomplete="off" required aria-label="Fish Room access code"><button id="fish-lock-submit" type="submit">🔓 &nbsp;Unlock Fish Room →</button><button id="fish-lock-option" type="button" style="background:transparent;border:0;color:#b9eff4;text-decoration:underline;font-size:14px;box-shadow:none;margin-top:7px;padding:7px">Set up a PIN</button><p class="lock-error" id="fish-lock-error" role="alert"></p><p class="lock-private">🔒 Your private fish room</p></form></div><main class="shell"><header><div><h1>🐠 My Fish Room</h1><div class="sub">Tank care • Breeding • Water tests</div></div><span class="pill" id="tank-total">18 tanks</span></header><div class="nav" id="nav"></div><div id="view"></div><details class="fish-photo-credits"><summary>Photo credits and licences</summary><p>Photographs sourced from Wikimedia Commons. See individual photographers and licence terms: <a href="https://commons.wikimedia.org/wiki/File:Ancistrus_sp._in_aquarium.jpg" target="_blank" rel="noopener noreferrer">Bristlenose photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_1.jpg" target="_blank" rel="noopener noreferrer">Angelfish photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue_Shrimp.jpg" target="_blank" rel="noopener noreferrer">Blue shrimp photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue.jpg" target="_blank" rel="noopener noreferrer">Blue acara photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Poecilia_sphenops.jpg" target="_blank" rel="noopener noreferrer">Molly photo / licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Andinoacara_pulcher_spec._neonblue_%26_offspring_2.jpg" target="_blank" rel="noopener noreferrer">Blue acara pair photo / licence</a></p></details></main><button class="floatmic" id="mic" title="Speak an instruction" aria-label="Speak an instruction">🎙️</button><dialog id="quick-water-change" class="panel" aria-labelledby="quick-water-title" style="width:min(360px,calc(100% - 32px));color:#eef8ff;background:#102d40">
 <form onsubmit="saveQuickWaterChange(event)">
 <h2 id="quick-water-title">Water change</h2>
 <label for="quick-water-percentage" style="color:inherit">Percentage changed (%)</label>
 <input id="quick-water-percentage" name="percentage" type="number" inputmode="decimal" min="0.1" max="100" step="0.1" placeholder="e.g. 25" required>
 <label for="quick-water-type" style="color:inherit">Water type</label>
-<select id="quick-water-type" name="waterType" required>
+<select id="quick-water-type" name="waterType" required onchange="updateQuickWaterMix(this.form)">
 <option value="">Choose water type</option>
 <option>Tap water</option>
 <option>RO water</option>
+<option>Tap / RO mix</option>
 </select>
+<div class="hidden" id="quick-water-mix">
+<label for="quick-water-ro" style="color:inherit">RO in replacement water (%)</label>
+<input id="quick-water-ro" name="roPercentage" type="number" inputmode="decimal" min="0.1" max="99.9" step="0.1" disabled>
+</div>
 <div class="actions">
 <button type="submit" class="action">Save water change</button>
 <button type="button" class="secondary" onclick="this.closest('dialog').close()">Cancel</button>
@@ -459,9 +470,16 @@ function oneTapWaterChange(id){
  const dialog=document.getElementById('quick-water-change');
  const form=dialog.querySelector('form');
  form.reset();
+ updateQuickWaterMix(form);
  form.dataset.tank=id;
  document.getElementById('quick-water-title').textContent='Water change · Tank '+id;
  if(!dialog.open)dialog.showModal();
+}
+function updateQuickWaterMix(form){
+ const mixed=form.elements.waterType.value==='Tap / RO mix';
+ document.getElementById('quick-water-mix').classList.toggle('hidden',!mixed);
+ form.elements.roPercentage.disabled=!mixed;
+ form.elements.roPercentage.required=mixed;
 }
 function saveQuickWaterChange(event){
  event.preventDefault();
@@ -469,10 +487,15 @@ function saveQuickWaterChange(event){
  const tank=Number(form.dataset.tank);
  const percentage=form.elements.percentage.valueAsNumber;
  const waterType=form.elements.waterType.value;
- if(!db.tanks.some(x=>x.id===tank)||!(percentage>0&&percentage<=100)||!['Tap water','RO water'].includes(waterType))return;
+ if(!db.tanks.some(x=>x.id===tank)||!(percentage>0&&percentage<=100)||!['Tap water','RO water','Tap / RO mix'].includes(waterType))return;
+ const mixed=waterType==='Tap / RO mix';
+ const roPercentage=form.elements.roPercentage.valueAsNumber;
+ if(mixed&&!(roPercentage>0&&roPercentage<100))return;
+ const waterLabel=mixed?roPercentage+'% RO / '+Number((100-roPercentage).toFixed(1))+'% tap':waterType;
  db.maintenance.push({
   tank,date:today(),action:'Water change',percentage,waterType,
-  notes:percentage+'% · '+waterType
+  ...(mixed?{roPercentage}:{}),
+  notes:percentage+'% · '+waterLabel
  });
  form.closest('dialog').close();
  save();render();toast('Water change saved for Tank '+tank);
@@ -559,11 +582,57 @@ function fishArtForTank(t){
  };
  return '<span class="layout-fish-icons" aria-hidden="true">'+kinds.slice(0,3).map(kind=>{let a=shapes[kind];return '<svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg"><g fill="'+a[0]+'" stroke="#163f58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+a[1]+'</g><circle cx="19" cy="23" r="2.6" fill="#123247"/><circle cx="19.6" cy="22.4" r=".8" fill="white"/></svg>';}).join('')+'</span>';
 }
+function latestAngelStage(tank){
+ const stages=new Map([
+  ['Eggs laid','Eggs'],['Wrigglers','Wrigglers'],['Free swimming fry','Free-swimming']
+ ]);
+ const closeTypes=['Successful batch','Unsuccessful batch'];
+ const events=db.breeding.filter(event=>Number(event.tank)===Number(tank.id)&&
+  (stages.has(event.type)||closeTypes.includes(event.type)));
+ const dated=events.filter(event=>Number.isFinite(growthDays(event.date))&&growthDays(event.date)>=0);
+ const latest=dated.sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+ const lastLogged=events.at(-1);
+ const event=lastLogged&&!lastLogged.date?lastLogged:latest;
+ if(!event||!stages.has(event.type))return null;
+ const age=event.date?growthDays(event.date):null;
+ return {stage:stages.get(event.type),age};
+}
+function renderTodayJobs(active,due){
+ const water=[...due,...active.filter(t=>!wcNext(t.id))];
+ const batches=active.flatMap(t=>{
+  const breeders=(db.breedingStock||[]).filter(b=>Number(b.tank)===Number(t.id)&&growthKind(b.species)===3);
+  const species=[...new Set(breeders.map(b=>b.species))].join(' / ');
+  if(!species&&growthKind(t.name)!==3&&growthKind(t.stock)!==3)return [];
+  const stage=latestAngelStage(t);
+  return stage?[{tank:t,name:species||t.name,...stage}]:[];
+ });
+ const saleable=db.tanks.filter(t=>Object.values(t.saleCounts||{}).some(q=>Number(q)>0));
+ const section=(label,count,rows,empty)=>`<details>
+  <summary>${label} (${count})</summary>
+  ${rows||`<p class="hint">${empty}</p>`}
+ </details>`;
+ return `<section class="panel today-jobs" aria-labelledby="today-jobs-title">
+  <h2 id="today-jobs-title">Today’s Jobs</h2>
+  ${section('Water changes',water.length,water.map(t=>`<div class="listrow row">
+   <div><b>Tank ${t.id} · ${esc(t.name)}</b><div class="hint">${esc(wcState(t.id))}</div></div>
+   ${btn('Record change','oneTapWaterChange('+t.id+')','action')}
+  </div>`).join(''),'No water changes due today.')}
+  ${section('Angel batches to check',batches.length,batches.map(b=>`<div class="listrow row">
+   <div><b>Tank ${b.tank.id} · ${esc(b.name)}</b>
+   <div class="hint">${b.stage} · ${b.age===null?'Stage date unknown':b.age===0?'Logged today':'Day '+b.age+' since stage logged'}</div></div>
+   ${btn('Log stage',"addForm('breeding',"+b.tank.id+")")}
+  </div>`).join(''),'No active angel stages recorded in Breeding History.')}
+  ${section('Ready to sell',saleable.length,saleable.map(t=>`<div class="listrow row">
+   <div><b>Tank ${t.id}</b><div class="hint">${tankCardStockSummary(t.saleCounts,false)}</div></div>
+   ${btn('Open tank',"go('tanks');openTank("+t.id+")")}
+  </div>`).join(''),'No stock marked ready to sell.')}
+ </section>`;
+}
 function renderDashboard(){
 const active=db.tanks.filter(t=>t.status==='active'),due=active.filter(t=>wcNext(t.id)&&wcNext(t.id)<=today()),soon=active.filter(t=>{let d=wcNext(t.id);return d&&d>today()&&((Date.parse(d+'T12:00:00Z')-Date.parse(today()+'T12:00:00Z'))/86400000)<=2});
 const stock=currentSpecies().reduce((sum,x)=>sum+totalStockCount(x.name)*(Number(x.price)||0),0);
 const preview=db.tanks.map(t=>{let next=wcNext(t.id),label=t.status==='active'?(next?(next<=today()?'Change due':next+' next change'):'Water change not set'):'Empty tank',status=t.status==='active'?(next&&next<=today()?'due':next&&((Date.parse(next+'T12:00:00Z')-Date.parse(today()+'T12:00:00Z'))/86400000)<=3?'soon':'good'):'empty';return '<button class="fish-preview-card '+status+'" onclick="go(\'tanks\');openTank('+t.id+')"><div class="fish-preview-top"><span>Tank '+t.id+'</span><span class="fish-preview-status">'+(status==='due'?'Due':status==='soon'?'Soon':status==='good'?'Current':'Empty')+'</span></div><div class="fish-preview-art">'+fishArtForTank(t)+'</div><strong>'+esc(t.name)+'</strong><small>'+esc(label)+'</small></button>'}).join('');
-return '<section class="ios-home" aria-label="Fish Room app launcher"><div class="ios-home-heading"><span>🐠 Fish Room</span><span class="ios-home-indicator">● Private workspace</span></div><div class="fish-hero-banner"><span class="fish-hero-art" aria-hidden="true">🐠 🌿 🐟</span><span class="fish-hero-title">Aquarium Management</span></div><div class="fish-home-stats"><div class="fish-home-stat"><b>'+db.tanks.length+'</b><span>Tanks</span></div><div class="fish-home-stat"><b>'+active.length+'</b><span>Occupied</span></div><div class="fish-home-stat"><b>'+due.length+'</b><span>Changes due</span></div><div class="fish-home-stat"><b>£'+stock.toFixed(0)+'</b><span>Stock value</span></div></div><div class="ios-app-grid"><button type="button" class="ios-app" onclick="go(\'tanks\')" aria-label="Tanks"><span class="ios-app-icon fish">🐠</span><span class="ios-app-label">Tanks</span></button><button type="button" class="ios-app" onclick="go(\'layout\')" aria-label="Tank Layout"><span class="ios-app-icon layout">🗺️</span><span class="ios-app-label">Tank Layout</span></button><button type="button" class="ios-app" onclick="go(\'ready\')" aria-label="Ready to Sell"><span class="ios-app-icon ready">🏷️</span><span class="ios-app-label">Ready to Sell</span></button><button type="button" class="ios-app" onclick="go(\'stock\')" aria-label="Stock Value"><span class="ios-app-icon stock">💷</span><span class="ios-app-label">Stock Value</span></button><button type="button" class="ios-app" onclick="go(\'breedingStock\')" aria-label="Breeding Pairs"><span class="ios-app-icon fish">🐠</span><span class="ios-app-label">Breeding Pairs</span></button><button type="button" class="ios-app" onclick="go(\'breeding\')" aria-label="Breeding History"><span class="ios-app-icon breed">🥚</span><span class="ios-app-label">Breeding History</span></button><button type="button" class="ios-app" onclick="go(\'tests\')" aria-label="Water Tests"><span class="ios-app-icon tests">🧪</span><span class="ios-app-label">Water Tests</span></button><button type="button" class="ios-app" onclick="go(\'maintenance\')" aria-label="Maintenance"><span class="ios-app-icon maint">🧽</span><span class="ios-app-label">Maintenance</span></button><button type="button" class="ios-app" onclick="go(\'sales\')" aria-label="Sales & Costs"><span class="ios-app-icon sales">🧾</span><span class="ios-app-label">Sales & Costs</span></button><button type="button" class="ios-app" onclick="go(\'notifications\')" aria-label="Notifications"><span class="ios-app-icon notification-'+(notificationActive().length?'pending':'clear')+'">🔔</span><span class="ios-app-label">Notifications (\'+notificationActive().length+\')</span></button><button type="button" class="ios-app" onclick="go(\'growth\')" aria-label="Info Centre"><span class="ios-app-icon voice">📚</span><span class="ios-app-label">Info Centre</span></button><button type="button" class="ios-app" onclick="go(\'commands\')" aria-label="Voice"><span class="ios-app-icon voice">🎙️</span><span class="ios-app-label">Voice</span></button><button type="button" class="ios-app" onclick="go(\'settings\')" aria-label="Settings"><span class="ios-app-icon settings">⚙️</span><span class="ios-app-label">Settings</span></button></div><div class="ios-home-dock"><span>Quick access</span><button class="ios-dock-btn" onclick="go(\'tanks\')">🐟 Tanks</button><button class="ios-dock-btn" onclick="go(\'ready\')">🏷️ Trade Stock</button><button class="ios-dock-btn" onclick="go(\'layout\')">🗺️ Layout</button></div></section><div class="fish-dashboard-title"><div><h2>My Fish Room</h2><p>Live tank overview &amp; care</p></div><button class="action" onclick="go(\'layout\')">View 2D layout</button></div><div class="metrics fish-metrics"><div class="metric"><b>'+db.tanks.length+'</b><span>Total tanks</span></div><div class="metric"><b>'+active.length+'</b><span>Occupied</span></div><div class="metric"><b>'+due.length+'</b><span>Changes due</span></div><div class="metric"><b>£'+stock.toFixed(0)+'</b><span>All stock value</span></div></div><div class="fish-section-title"><h2>Your aquariums</h2><button class="secondary" onclick="go(\'layout\')">Arrange tanks</button></div><div class="fish-preview-grid">'+preview+'</div><div class="panel fish-water-panel"><div class="row"><h2>Water changes</h2>'+btn('All tanks',"go('tanks')")+'</div>'+[...due,...soon].map(t=>'<div class="listrow"><b>Tank '+t.id+' — '+esc(t.name)+'</b><div class="hint">'+esc(wcState(t.id))+'</div><div class="actions">'+btn('Record change', 'oneTapWaterChange('+t.id+')','action')+'</div></div>').join('')+(due.length+soon.length?'':'<p class="hint">No water changes due in the next two days.</p>')+'</div>';
+return '<section class="ios-home" aria-label="Fish Room app launcher"><div class="ios-home-heading"><span>🐠 Fish Room</span><span class="ios-home-indicator">● Private workspace</span></div><div class="fish-hero-banner"><span class="fish-hero-art" aria-hidden="true">🐠 🌿 🐟</span><span class="fish-hero-title">Aquarium Management</span></div><div class="fish-home-stats"><div class="fish-home-stat"><b>'+db.tanks.length+'</b><span>Tanks</span></div><div class="fish-home-stat"><b>'+active.length+'</b><span>Occupied</span></div><div class="fish-home-stat"><b>'+due.length+'</b><span>Changes due</span></div><div class="fish-home-stat"><b>£'+stock.toFixed(0)+'</b><span>Stock value</span></div></div>'+renderTodayJobs(active,due)+'<div class="ios-app-grid"><button type="button" class="ios-app" onclick="go(\'tanks\')" aria-label="Tanks"><span class="ios-app-icon fish">🐠</span><span class="ios-app-label">Tanks</span></button><button type="button" class="ios-app" onclick="go(\'layout\')" aria-label="Tank Layout"><span class="ios-app-icon layout">🗺️</span><span class="ios-app-label">Tank Layout</span></button><button type="button" class="ios-app" onclick="go(\'ready\')" aria-label="Ready to Sell"><span class="ios-app-icon ready">🏷️</span><span class="ios-app-label">Ready to Sell</span></button><button type="button" class="ios-app" onclick="go(\'stock\')" aria-label="Stock Value"><span class="ios-app-icon stock">💷</span><span class="ios-app-label">Stock Value</span></button><button type="button" class="ios-app" onclick="go(\'breedingStock\')" aria-label="Breeding Pairs"><span class="ios-app-icon fish">🐠</span><span class="ios-app-label">Breeding Pairs</span></button><button type="button" class="ios-app" onclick="go(\'breeding\')" aria-label="Breeding History"><span class="ios-app-icon breed">🥚</span><span class="ios-app-label">Breeding History</span></button><button type="button" class="ios-app" onclick="go(\'tests\')" aria-label="Water Tests"><span class="ios-app-icon tests">🧪</span><span class="ios-app-label">Water Tests</span></button><button type="button" class="ios-app" onclick="go(\'maintenance\')" aria-label="Maintenance"><span class="ios-app-icon maint">🧽</span><span class="ios-app-label">Maintenance</span></button><button type="button" class="ios-app" onclick="go(\'sales\')" aria-label="Sales & Costs"><span class="ios-app-icon sales">🧾</span><span class="ios-app-label">Sales & Costs</span></button><button type="button" class="ios-app" onclick="go(\'notifications\')" aria-label="Notifications"><span class="ios-app-icon notification-'+(notificationActive().length?'pending':'clear')+'">🔔</span><span class="ios-app-label">Notifications (\'+notificationActive().length+\')</span></button><button type="button" class="ios-app" onclick="go(\'growth\')" aria-label="Info Centre"><span class="ios-app-icon voice">📚</span><span class="ios-app-label">Info Centre</span></button><button type="button" class="ios-app" onclick="go(\'commands\')" aria-label="Voice"><span class="ios-app-icon voice">🎙️</span><span class="ios-app-label">Voice</span></button><button type="button" class="ios-app" onclick="go(\'settings\')" aria-label="Settings"><span class="ios-app-icon settings">⚙️</span><span class="ios-app-label">Settings</span></button></div><div class="ios-home-dock"><span>Quick access</span><button class="ios-dock-btn" onclick="go(\'tanks\')">🐟 Tanks</button><button class="ios-dock-btn" onclick="go(\'ready\')">🏷️ Trade Stock</button><button class="ios-dock-btn" onclick="go(\'layout\')">🗺️ Layout</button></div></section><div class="fish-dashboard-title"><div><h2>My Fish Room</h2><p>Live tank overview &amp; care</p></div><button class="action" onclick="go(\'layout\')">View 2D layout</button></div><div class="metrics fish-metrics"><div class="metric"><b>'+db.tanks.length+'</b><span>Total tanks</span></div><div class="metric"><b>'+active.length+'</b><span>Occupied</span></div><div class="metric"><b>'+due.length+'</b><span>Changes due</span></div><div class="metric"><b>£'+stock.toFixed(0)+'</b><span>All stock value</span></div></div><div class="fish-section-title"><h2>Your aquariums</h2><button class="secondary" onclick="go(\'layout\')">Arrange tanks</button></div><div class="fish-preview-grid">'+preview+'</div><div class="panel fish-water-panel"><div class="row"><h2>Water changes</h2>'+btn('All tanks',"go('tanks')")+'</div>'+[...due,...soon].map(t=>'<div class="listrow"><b>Tank '+t.id+' — '+esc(t.name)+'</b><div class="hint">'+esc(wcState(t.id))+'</div><div class="actions">'+btn('Record change', 'oneTapWaterChange('+t.id+')','action')+'</div></div>').join('')+(due.length+soon.length?'':'<p class="hint">No water changes due in the next two days.</p>')+'</div>';
 }
 function renderTankTimeline(id){const events=[...db.tests.filter(x=>+x.tank===id).map(x=>({...x,_type:'🧪 Water test'})),...db.breeding.filter(x=>+x.tank===id).map(x=>({...x,_type:'🥚 Breeding'})),...db.maintenance.filter(x=>+x.tank===id).map(x=>({...x,_type:'🧽 '+(x.action||'Maintenance')}))].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));return `<div class="panel" style="margin-top:12px"><h3>📅 Tank history timeline</h3>${events.map(x=>`<div class="listrow"><b>${esc(x._type)}</b> <span class="muted small">${esc(x.date||'No date')}</span><div class="hint">${esc(x.notes||'')}</div></div>`).join('')||'<p class="empty">No history recorded yet.</p>'}</div>`}
 
